@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
 use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['tenant_id', 'slug', 'name', 'permissions', 'is_system'])]
 class Role extends Model
 {
-    use BelongsToTenant;
+    use Auditable, BelongsToTenant;
 
     /**
      * @return array<string, string>
