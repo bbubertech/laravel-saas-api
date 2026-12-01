@@ -54,6 +54,6 @@ Tests use an in-memory SQLite database, so they do not touch the MySQL container
 - [x] Roles and permissions
 - [x] Plans, feature flags and usage limits
 - [x] Audit log
-- [ ] Bulk import and export on queues
+- [x] Bulk import and export on queues
 - [ ] Webhooks with signature checks and retries
 - [ ] API documentation

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\PlanController;
+use App\Http\Controllers\Bulk\CustomerTransferController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
@@ -22,6 +23,11 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::middleware(['auth:api', 'tenant'])->group(function () {
+    Route::post('customers/import', [CustomerTransferController::class, 'import']);
+    Route::post('customers/export', [CustomerTransferController::class, 'export']);
+    Route::get('imports/{import}', [CustomerTransferController::class, 'showImport']);
+    Route::get('exports/{export}', [CustomerTransferController::class, 'showExport']);
+
     Route::apiResource('customers', CustomerController::class);
     Route::apiResource('users', UserController::class);
     Route::get('roles', [RoleController::class, 'index']);
@@ -30,3 +36,7 @@ Route::middleware(['auth:api', 'tenant'])->group(function () {
     Route::get('billing/plan', [PlanController::class, 'show']);
     Route::put('billing/plan', [PlanController::class, 'update']);
 });
+
+Route::get('exports/{export}/download', [CustomerTransferController::class, 'download'])
+    ->middleware('signed')
+    ->name('exports.download');
