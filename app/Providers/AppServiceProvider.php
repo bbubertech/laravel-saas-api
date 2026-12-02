@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Customer;
 use App\Models\Role;
 use App\Models\User;
+use App\Observers\CustomerWebhookObserver;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Gate;
@@ -30,6 +31,8 @@ class AppServiceProvider extends ServiceProvider
             'user' => User::class,
             'role' => Role::class,
         ]);
+
+        Customer::observe(CustomerWebhookObserver::class);
 
         foreach (config('permissions.all') as $permission) {
             Gate::define($permission, fn (User $user) => $user->hasPermission($permission));

@@ -7,6 +7,7 @@ use App\Http\Controllers\Bulk\CustomerTransferController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\WebhookEndpointController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/ping', fn () => response()->json(['pong' => true]));
@@ -32,6 +33,9 @@ Route::middleware(['auth:api', 'tenant'])->group(function () {
     Route::apiResource('users', UserController::class);
     Route::get('roles', [RoleController::class, 'index']);
     Route::get('audit-logs', [AuditLogController::class, 'index']);
+
+    Route::apiResource('webhooks', WebhookEndpointController::class);
+    Route::get('webhooks/{webhook}/deliveries', [WebhookEndpointController::class, 'deliveries']);
 
     Route::get('billing/plan', [PlanController::class, 'show']);
     Route::put('billing/plan', [PlanController::class, 'update']);
